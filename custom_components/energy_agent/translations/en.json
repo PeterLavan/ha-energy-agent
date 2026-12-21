@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect energy agent",
+        "description": "Create a personal API key on your energy agent home page (starts with `ea_`).",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew API key",
+        "description": "The API key no longer works. Enter a new one.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API key",
+      "cannot_connect": "Cannot connect to energy agent",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This account is already set up",
+      "reauth_successful": "API key updated",
+      "wrong_account": "This API key belongs to a different account"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "generation_power": {
+        "name": "Generation forecast now",
+        "state_attributes": {
+          "p10": {
+            "name": "P10"
+          },
+          "p90": {
+            "name": "P90"
+          },
+          "kind": {
+            "name": "Kind"
+          },
+          "forecast": {
+            "name": "Forecast"
+          }
+        }
+      },
+      "generation_next_hour": {
+        "name": "Generation forecast next hour"
+      },
+      "generation_today": {
+        "name": "Generation forecast today"
+      },
+      "generation_today_remaining": {
+        "name": "Generation forecast rest of today"
+      },
+      "generation_tomorrow": {
+        "name": "Generation forecast tomorrow"
+      },
+      "generation_state": {
+        "name": "Generation forecast status",
+        "state": {
+          "disabled": "Disabled",
+          "preparing": "Preparing",
+          "estimated": "Estimated",
+          "bootstrap": "Bootstrap",
+          "healthy": "Healthy",
+          "blocked": "Blocked",
+          "stale": "Stale",
+          "failed": "Failed",
+          "not_eligible": "Not eligible"
+        }
+      },
+      "consumption_power": {
+        "name": "Consumption forecast now",
+        "state_attributes": {
+          "p10": {
+            "name": "P10"
+          },
+          "p90": {
+            "name": "P90"
+          },
+          "kind": {
+            "name": "Kind"
+          },
+          "forecast": {
+            "name": "Forecast"
+          }
+        }
+      },
+      "consumption_next_hour": {
+        "name": "Consumption forecast next hour"
+      },
+      "consumption_today": {
+        "name": "Consumption forecast today"
+      },
+      "consumption_today_remaining": {
+        "name": "Consumption forecast rest of today"
+      },
+      "consumption_tomorrow": {
+        "name": "Consumption forecast tomorrow"
+      },
+      "consumption_state": {
+        "name": "Consumption forecast status",
+        "state": {
+          "disabled": "Disabled",
+          "preparing": "Preparing",
+          "estimated": "Estimated",
+          "bootstrap": "Bootstrap",
+          "healthy": "Healthy",
+          "blocked": "Blocked",
+          "stale": "Stale",
+          "failed": "Failed",
+          "not_eligible": "Not eligible"
+        }
+      }
+    }
+  }
+}

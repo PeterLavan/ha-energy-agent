@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "energy agent verbinden",
+        "description": "Erstelle auf deiner energy-agent-Startseite einen persönlichen API-Schlüssel (beginnt mit `ea_`).",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-Schlüssel erneuern",
+        "description": "Der API-Schlüssel funktioniert nicht mehr. Bitte einen neuen eingeben.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ungültiger API-Schlüssel",
+      "cannot_connect": "Keine Verbindung zu energy agent",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet",
+      "reauth_successful": "API-Schlüssel aktualisiert",
+      "wrong_account": "Dieser API-Schlüssel gehört zu einem anderen Konto"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "generation_power": {
+        "name": "Erzeugung Prognose aktuell",
+        "state_attributes": {
+          "p10": {
+            "name": "P10"
+          },
+          "p90": {
+            "name": "P90"
+          },
+          "kind": {
+            "name": "Art"
+          },
+          "forecast": {
+            "name": "Prognose"
+          }
+        }
+      },
+      "generation_next_hour": {
+        "name": "Erzeugung Prognose nächste Stunde"
+      },
+      "generation_today": {
+        "name": "Erzeugung Prognose heute"
+      },
+      "generation_today_remaining": {
+        "name": "Erzeugung Prognose heute verbleibend"
+      },
+      "generation_tomorrow": {
+        "name": "Erzeugung Prognose morgen"
+      },
+      "generation_state": {
+        "name": "Erzeugung Prognose Status",
+        "state": {
+          "disabled": "Deaktiviert",
+          "preparing": "In Vorbereitung",
+          "estimated": "Geschätzt",
+          "bootstrap": "Anlernphase",
+          "healthy": "OK",
+          "blocked": "Blockiert",
+          "stale": "Veraltet",
+          "failed": "Fehlgeschlagen",
+          "not_eligible": "Nicht verfügbar"
+        }
+      },
+      "consumption_power": {
+        "name": "Verbrauch Prognose aktuell",
+        "state_attributes": {
+          "p10": {
+            "name": "P10"
+          },
+          "p90": {
+            "name": "P90"
+          },
+          "kind": {
+            "name": "Art"
+          },
+          "forecast": {
+            "name": "Prognose"
+          }
+        }
+      },
+      "consumption_next_hour": {
+        "name": "Verbrauch Prognose nächste Stunde"
+      },
+      "consumption_today": {
+        "name": "Verbrauch Prognose heute"
+      },
+      "consumption_today_remaining": {
+        "name": "Verbrauch Prognose heute verbleibend"
+      },
+      "consumption_tomorrow": {
+        "name": "Verbrauch Prognose morgen"
+      },
+      "consumption_state": {
+        "name": "Verbrauch Prognose Status",
+        "state": {
+          "disabled": "Deaktiviert",
+          "preparing": "In Vorbereitung",
+          "estimated": "Geschätzt",
+          "bootstrap": "Anlernphase",
+          "healthy": "OK",
+          "blocked": "Blockiert",
+          "stale": "Veraltet",
+          "failed": "Fehlgeschlagen",
+          "not_eligible": "Nicht verfügbar"
+        }
+      }
+    }
+  }
+}
