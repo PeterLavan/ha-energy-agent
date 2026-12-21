@@ -9,7 +9,7 @@
  *   title: Meine Energiegemeinschaft        # optional
  */
 
-const CARD_VERSION = "0.2.0";
+const CARD_VERSION = "0.2.1";
 const DOMAIN = "energy_agent";
 const TARGETS = ["generation", "consumption"];
 const COLORS = {
