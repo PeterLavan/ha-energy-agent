@@ -173,13 +173,13 @@ class _Base(CoordinatorEntity[EnergyAgentCoordinator], SensorEntity):
 
 class EnergyAgentForecastSensor(_Base):
     entity_description: EnergyAgentSensorDescription
+    # The full curve is for charts; don't bloat the recorder with it.
+    # Must be set on the class: Home Assistant ignores it on instances.
+    _unrecorded_attributes = frozenset({"forecast"})
 
     def __init__(self, coordinator, community_id, target, description: EnergyAgentSensorDescription) -> None:
         super().__init__(coordinator, community_id, target, description.key)
         self.entity_description = description
-        if description.key == "power":
-            # The full curve is for charts; don't bloat the recorder with it.
-            self._unrecorded_attributes = frozenset({"forecast"})
 
     def _values(self) -> dict[str, float] | None:
         fc = self.forecast

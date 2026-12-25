@@ -70,6 +70,8 @@ async def test_flow_and_sensors(hass: HomeAssistant, aioclient_mock, freezer: Fr
     assert float(power.state) == 2.0  # 0.5 kWh / 15 min
     assert power.attributes["p90"] == 4.0
     assert power.attributes["forecast"][0]["datetime"].startswith("2026-12-21T12:00")
+    # the full curve must stay out of the recorder (16 KB attribute limit)
+    assert "forecast" in power.state_info["unrecorded_attributes"]
     today = next(s for e, s in states.items() if e.endswith("_today"))
     assert float(today.state) == 48.0  # 96 * 0.5
     tomorrow = next(s for e, s in states.items() if e.endswith("_tomorrow"))
