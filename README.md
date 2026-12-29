@@ -19,7 +19,8 @@ forecasts** (P10 / P50 / P90, 15-minute intervals) through the
 
 ### HACS (recommended)
 1. HACS → ⋮ → *Custom repositories* → add `https://github.com/PeterLavan/ha-energy-agent`, type **Integration**.
-2. Install **energy agent**, then restart Home Assistant.
+2. Search HACS for **energy agent**, open it and click *Download*.
+3. Restart Home Assistant.
 
 ### Manual
 Copy `custom_components/energy_agent` into `<config>/custom_components/` and restart Home Assistant.
@@ -74,7 +75,7 @@ Inoffizielle Home-Assistant-Integration für [energy agent](https://app.energy-a
 bringt eine fertige **Prognose-Karte** mit.
 
 **Installation:** HACS → ⋮ → *Benutzerdefinierte Repositories* → `https://github.com/PeterLavan/ha-energy-agent`
-als *Integration* hinzufügen → *energy agent* installieren → Home Assistant neu starten.
+als *Integration* hinzufügen → in HACS nach *energy agent* suchen und herunterladen → Home Assistant neu starten.
 
 **Einrichtung:** Auf der energy-agent-Startseite einen persönlichen API-Schlüssel (`ea_...`) erstellen, dann
 *Einstellungen → Geräte & Dienste → Integration hinzufügen → energy agent* und den Schlüssel eintragen.
