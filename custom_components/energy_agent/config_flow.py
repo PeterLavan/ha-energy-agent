@@ -11,13 +11,16 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_API_KEY
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 
 from .api import EnergyAgentApi, EnergyAgentAuthError, EnergyAgentConnectionError, EnergyAgentError
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-SCHEMA = vol.Schema({vol.Required(CONF_API_KEY): str})
+SCHEMA = vol.Schema(
+    {vol.Required(CONF_API_KEY): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
+)
 
 
 class EnergyAgentConfigFlow(ConfigFlow, domain=DOMAIN):

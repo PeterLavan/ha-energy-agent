@@ -7,6 +7,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.selector import TextSelectorType
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.energy_agent.const import DOMAIN
@@ -19,6 +20,10 @@ WHOAMI = {
     "api_key": {"id": "k1", "name": "ha", "key_prefix": "ea_ab", "created_at": "2026-12-01T00:00:00Z", "last_used_at": None},
 }
 NOW = datetime(2026, 12, 21, 11, 7, tzinfo=timezone.utc)  # 12:07 Vienna
+
+
+def _assert_key_is_masked(result):
+    assert result["data_schema"].schema[CONF_API_KEY].config["type"] == TextSelectorType.PASSWORD
 
 
 def _points(start: datetime, n: int, kwh: float):
@@ -52,6 +57,7 @@ async def test_flow_and_sensors(hass: HomeAssistant, aioclient_mock, freezer: Fr
 
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     assert result["type"] is FlowResultType.FORM
+    _assert_key_is_masked(result)
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_API_KEY: " ea_secret "})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "energy agent (Test EG)"
@@ -110,4 +116,7 @@ async def test_auth_failure_starts_reauth(hass: HomeAssistant, aioclient_mock):
     await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     assert entry.state is config_entries.ConfigEntryState.SETUP_ERROR
-    assert any(f["context"]["source"] == "reauth" for f in hass.config_entries.flow.async_progress())
+    flow = next(f for f in hass.config_entries.flow.async_progress() if f["context"]["source"] == "reauth")
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"])
+    assert result["step_id"] == "reauth_confirm"
+    _assert_key_is_masked(result)
